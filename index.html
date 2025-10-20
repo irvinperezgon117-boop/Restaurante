@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurante El Exquisito</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="carrito.html">Carrito</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="registro.html">Registro</a></li>
+      <li><a href="acerca.html">Acerca de</a></li>
+    </ul>
+  </nav>
+
+  <header>
+    <h1>Restaurante El Exquisito</h1>
+  </header>
+
+  <main>
+    <div class="container">
+      <div id="menuPlatillos" class="menu-section">
+        <h2>Platillos</h2>
+      </div>
+      <div id="menuBebidas" class="menu-section">
+        <h2>Bebidas</h2>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const menu = [
+      { nombre: "Tacos", precio: 2.5, descripcion: "Tortillas rellenas de carne, cebolla y cilantro." },
+      { nombre: "Burritos", precio: 3.5, descripcion: "Rollo de tortilla con arroz, frijoles y carne." },
+      { nombre: "Ensalada", precio: 4.0, descripcion: "Mezcla fresca de vegetales con aderezo." },
+      { nombre: "Sopa", precio: 3.0, descripcion: "Caldo caliente con verduras y carne." },
+      { nombre: "Parrillada Familiar", precio: 30.0, descripcion: "Variedad de carnes a la parrilla para compartir." },
+      { nombre: "Plato con Pollo", precio: 5.0, descripcion: "Pollo asado acompañado de arroz y ensalada." },
+      { nombre: "Tortas Mexicanas", precio: 4.5, descripcion: "Pan relleno con carne, aguacate y jalapeños." },
+      { nombre: "Pupusas", precio: 3.0, descripcion: "Delicia salvadoreña rellena de queso, frijol o chicharrón." },
+      { nombre: "Refresco", precio: 1.5, descripcion: "Bebida gaseosa fría de varios sabores." },
+      { nombre: "Cerveza", precio: 2.0, descripcion: "Cerveza nacional o importada bien fría." },
+      { nombre: "Agua", precio: 1.0, descripcion: "Agua purificada embotellada." },
+      { nombre: "Jugo Natural", precio: 2.5, descripcion: "Jugo fresco de frutas naturales." },
+      { nombre: "Limonada", precio: 2.0, descripcion: "Refrescante mezcla de limón y azúcar." },
+      { nombre: "Café", precio: 1.75, descripcion: "Café caliente recién preparado." }
+    ];
+
+    function mostrarMenu() {
+      const platillosDiv = document.getElementById("menuPlatillos");
+      const bebidasDiv = document.getElementById("menuBebidas");
+
+      menu.forEach((item, index) => {
+        const itemDiv = document.createElement("div");
+        itemDiv.classList.add("menu-item");
+        itemDiv.innerHTML = `
+          <strong>${item.nombre}</strong> - $${item.precio.toFixed(2)}<br>
+          <small class="descripcion">${item.descripcion}</small><br>
+          <label for="cantidad${index}">Cantidad:</label>
+          <input type="number" id="cantidad${index}" min="1" value="1" />
+          <button onclick="agregarAlCarrito(${index})">Agregar al carrito</button>
+        `;
+        if (index < 8) {
+          platillosDiv.appendChild(itemDiv);
+        } else {
+          bebidasDiv.appendChild(itemDiv);
+        }
+      });
+    }
+
+    function agregarAlCarrito(index) {
+      const cantidad = parseInt(document.getElementById(`cantidad${index}`).value);
+      if (cantidad > 0) {
+        const item = menu[index];
+        const carrito = JSON.parse(localStorage.getItem("carrito")) || [];
+        carrito.push({ nombre: item.nombre, precio: item.precio, cantidad });
+        localStorage.setItem("carrito", JSON.stringify(carrito));
+        alert(`${item.nombre} agregado al carrito`);
+      } else {
+        alert("Seleccioná una cantidad válida");
+      }
+    }
+
+    mostrarMenu();
+  </script>
+</body>
+</html>

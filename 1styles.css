@@ -1,0 +1,16 @@
+.logo {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    display: inline-block;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo h1 {
+    font-family: 'Georgia', serif;
+    font-size: 3em;
+    color: #4CAF50;
+}
+#pedidoResumen p {
+    margin: 5px 0;
+}
